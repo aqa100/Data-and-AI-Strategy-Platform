@@ -102,3 +102,12 @@ Then run a one-line prompt in each tool and confirm a response.
 - Corporate/managed laptop: proxy or policy may block installs, logins or Copilot. Check with IT.
 - Login loops in the browser: sign out of other Google/GitHub accounts or use a private window.
 - PowerShell blocks scripts: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
+
+## Confirmed config (from box label)
+
+i7-14650HX, 16 GB RAM, 1 TB SSD, RTX 4060 (8 GB VRAM, verify with `nvidia-smi`), 16" WQXGA, Windows 11 Home.
+
+- Stick to 3B–8B Q4 models that fit fully in VRAM: `qwen2.5-coder:7b`, `llama3.1:8b`, `qwen3:8b`, `gemma3:4b`.
+- Avoid 12B+ models: with 16 GB RAM, spill-over is slow and risks swapping.
+- Keep context modest (about 8k). The KV cache uses VRAM and can push a 7B model onto CPU. Check `ollama ps` after loading.
+- Run Ollama natively on Windows; Home edition is fine.
